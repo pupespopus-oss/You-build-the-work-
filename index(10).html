@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KaryaKita — Galeri Karya</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='52' rx='16' fill='%23000' opacity='.3'/%3E%3Crect x='4' y='4' width='52' height='52' rx='16' fill='%23ffde50'/%3E%3Crect x='17' y='15' width='9' height='34' rx='3' fill='%23222f61'/%3E%3Ccircle cx='39' cy='22' r='8' fill='%23222f61'/%3E%3Cpath d='M28 36l16 13' stroke='%23222f61' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--p:#222f61;--a:#ffde50;--onp:#fff;--ona:#191b30;--ink:#191b30;--card:#fff;--bg:color-mix(in srgb,var(--p) 7%,#fff);--mut:color-mix(in srgb,var(--ink) 62%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--side:var(--p);--r:14px}
+[data-mode=dark]{--ink:#eef0fa;--card:color-mix(in srgb,var(--p) 16%,#0f111a);--bg:color-mix(in srgb,var(--p) 26%,#080a11);--side:color-mix(in srgb,var(--p) 70%,#000)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hidden{display:none!important}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+.side{background:var(--side);color:var(--onp);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.04em;padding:0 10px 18px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:inherit;opacity:.8;text-align:left}
+.nav:hover{opacity:1;background:#ffffff1a}.nav.on{opacity:1;background:#ffffff26;box-shadow:inset 3px 0 var(--a)}
+main{padding:24px clamp(16px,3vw,40px) 60px;max-width:1100px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+h1{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:-.03em}h2{font-size:17px;margin:0 0 10px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--a);color:var(--ona);display:grid;place-items:center;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:650}
+.btn:hover{border-color:var(--p)}.btn.pri{background:var(--p);color:var(--onp);border-color:var(--p)}.btn.acc{background:var(--a);color:var(--ona);border-color:var(--a)}.btn.sm{padding:6px 10px;font-size:13px}.btn.del{color:#d33}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.work{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.cover{height:150px;background:color-mix(in srgb,var(--p) 14%,var(--card));display:grid;place-items:center;font-weight:800;color:var(--p);overflow:hidden}
+[data-mode=dark] .cover{color:var(--a)}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover}.cover audio{width:92%}
+.info{padding:0 14px;flex:1;overflow-wrap:anywhere}.info h3{margin:0;font-size:16px}.info small,.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--p) 14%,transparent);margin:4px 4px 0 0}
+.draft{background:var(--a);color:var(--ona)}
+.acts{display:flex;gap:4px;border-top:1px solid var(--line);padding:8px}.acts .btn{flex:1;flex-direction:column;gap:2px;border:0;font-size:12px;padding:6px 2px;background:none}.acts .btn:hover{background:color-mix(in srgb,var(--p) 10%,transparent)}
+.dz{display:grid;place-items:center;gap:8px;text-align:center;border:2px dashed color-mix(in srgb,var(--p) 45%,transparent);border-radius:var(--r);padding:34px 16px;background:color-mix(in srgb,var(--p) 5%,transparent);cursor:pointer}
+.dz.over{background:color-mix(in srgb,var(--a) 30%,transparent);border-color:var(--a)}
+label.f{display:block;margin-bottom:12px;font-weight:600}
+input:not([type=checkbox],[type=color],[type=file]),textarea,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.steps{display:flex;gap:8px;margin-bottom:16px}.steps span{flex:1;text-align:center;font-size:13px;padding:7px 4px;border-radius:8px;border:1px solid var(--line);color:var(--mut)}.steps .on{background:var(--p);color:var(--onp);border-color:var(--p)}
+.bar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.sw button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);background:var(--card);border-radius:99px}
+.sw i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%);border:1px solid var(--line)}
+input[type=color]{width:46px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(420px,92vw);padding:22px}dialog::backdrop{background:#0009}
+#status{min-height:1.4em;color:var(--mut);margin:0 0 10px}
+.prov{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.prov .on{background:var(--p);color:var(--onp)}
+.export .noexp{display:none!important}
+.logo{width:42px;height:42px;filter:drop-shadow(0 3px 4px #0005)}.mlogo{display:none}
+.brand{display:flex;align-items:center;gap:10px}
+body::before,body::after{content:'';position:fixed;z-index:-1;pointer-events:none}
+body::before{width:340px;height:340px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--a) 60%,transparent),transparent 70%)}
+body::after{width:230px;height:230px;border-radius:44px;right:7%;bottom:-80px;transform:rotate(18deg);background:linear-gradient(135deg,color-mix(in srgb,var(--p) 26%,transparent),transparent)}
+.side{background:linear-gradient(170deg,color-mix(in srgb,var(--side) 88%,#fff),var(--side) 45%,color-mix(in srgb,var(--side) 78%,#000));box-shadow:6px 0 24px -8px #0006}
+.nav{border-radius:99px 14px 14px 99px}.nav.on{background:linear-gradient(90deg,#ffffff38,#ffffff1a);box-shadow:inset 4px 0 var(--a),0 3px 0 #0004}
+.card,.work{border-radius:26px 10px 26px 10px;border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff8,0 6px 0 color-mix(in srgb,var(--p) 28%,transparent),0 18px 26px -12px #0004}
+.work{transition:transform .18s,box-shadow .18s}.work:hover{transform:translateY(-5px) rotateX(2deg);box-shadow:inset 0 1px 0 #fff8,0 10px 0 color-mix(in srgb,var(--p) 28%,transparent),0 26px 30px -12px #0005}
+.cover{border-radius:8px;margin:10px 10px 0;height:140px;background:radial-gradient(circle at 78% 24%,color-mix(in srgb,var(--a) 70%,transparent) 0 22px,transparent 23px),linear-gradient(135deg,color-mix(in srgb,var(--p) 22%,var(--card)),color-mix(in srgb,var(--p) 6%,var(--card)));box-shadow:inset 0 2px 6px #0003}
+.btn{border-radius:99px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 22%,transparent);transition:transform .1s,box-shadow .1s}
+.btn.pri{box-shadow:0 4px 0 color-mix(in srgb,var(--p) 50%,#000)}.btn.acc{box-shadow:0 4px 0 color-mix(in srgb,var(--a) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+.acts .btn{border-radius:12px;box-shadow:none}.acts .btn:active{transform:none}
+.acts{border-radius:0 0 26px 10px}
+input:not([type=checkbox],[type=color],[type=file]),textarea,select{border-radius:8px;box-shadow:inset 0 2px 4px #0002}
+.dz{border-radius:36px 12px 36px 12px;box-shadow:inset 0 3px 10px #0002}
+.steps span:nth-child(odd){border-radius:99px}.steps span:nth-child(even){border-radius:8px}.steps .on{box-shadow:0 3px 0 color-mix(in srgb,var(--p) 50%,#000)}
+.av{box-shadow:0 3px 0 color-mix(in srgb,var(--a) 55%,#000),inset 0 2px 0 #fff8}
+dialog{border-radius:30px 10px 30px 10px;box-shadow:0 8px 0 color-mix(in srgb,var(--p) 40%,transparent),0 30px 60px #0007}
+@media(max-width:760px){.mlogo{display:block}.nav{border-radius:14px}}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;gap:2px}
+ .brand{display:none}.nav{flex-direction:column;gap:2px;font-size:11px;text-align:center;padding:7px 2px}.nav.on{box-shadow:inset 0 3px var(--a)}
+ main{padding-bottom:100px}.row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--a) 70%,#fff)"/><stop offset="1" style="stop-color:var(--a)"/></linearGradient></defs><symbol id="lg" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="52" rx="16" fill="#000" opacity=".35"/><rect x="4" y="4" width="52" height="52" rx="16" fill="url(#lgG)"/><path d="M10 20q0-12 14-12h24q-18 0-30 12z" fill="#fff" opacity=".35"/><rect x="17" y="15" width="9" height="34" rx="3" style="fill:var(--p)"/><path d="M28 36l16 13" style="stroke:var(--p)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="39" cy="22" r="8" style="fill:var(--p)"/><circle cx="36.5" cy="19.5" r="2.6" fill="#fff" opacity=".6"/></symbol></svg>
+<div class="app">
+<aside class="side">
+ <div class="brand"><svg class="logo" viewBox="0 0 64 64"><use href="#lg"/></svg><span>KaryaKita</span></div>
+ <button class="nav on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Beranda</button>
+ <button class="nav" data-v="works"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Karya</button>
+ <button class="nav noexp" data-v="upload"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg>Unggah</button>
+ <button class="nav noexp" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Akun</button>
+</aside>
+<main>
+ <div class="top"><svg class="logo mlogo" viewBox="0 0 64 64"><use href="#lg"/></svg><h1 id="title" style="flex:1">Beranda</h1>
+  <div class="chip noexp"><div class="av" id="av">?</div><span id="uname">Tamu</span></div></div>
+ <p id="status" role="status"></p>
+
+ <section id="v-home">
+  <h2>Karya terbaru</h2><div class="grid" id="recent" style="margin-bottom:22px"></div>
+  <label class="dz noexp" id="homedz"><svg viewBox="0 0 24 24" style="width:36px;height:36px"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg><b>Seret & lepas PDF, lagu, atau gambar</b><span class="btn acc">Unggah Karya Baru</span></label>
+ </section>
+
+ <section id="v-works" class="hidden">
+  <div class="row" style="margin-bottom:14px"><input id="search" type="search" placeholder="Cari judul, kreator, tag…" aria-label="Cari"><select id="filter" class="noexp" style="margin-top:4px"><option value="">Semua status</option><option value="published">Terbit</option><option value="draft">Draf</option></select></div>
+  <div class="grid" id="gallery"></div>
+  <p class="noexp"><button class="btn pri" id="export">Ekspor galeri (HTML)</button></p>
+ </section>
+
+ <section id="v-upload" class="hidden noexp">
+  <div class="card">
+   <div class="steps" id="steps"><span>1. Pilih file</span><span>2. Detail</span><span>3. Terbitkan</span></div>
+   <div id="s1">
+    <label class="dz" id="dz"><svg viewBox="0 0 24 24" style="width:36px;height:36px"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg><b id="dzt">Seret & lepas PDF, audio, atau gambar</b><span class="btn pri">Telusuri file</span><input type="file" id="file" hidden></label>
+    <label class="f" style="margin-top:14px">Atau tautan karya (opsional)<input type="url" id="url" placeholder="https://…"></label>
+   </div>
+   <div id="s2" class="hidden">
+    <div class="row"><label class="f">Judul<input id="t" maxlength="100"></label><label class="f">Kategori<select id="cat"><option>Gambar</option><option>Website</option><option>Buku / PDF</option><option>Video</option><option>Audio</option><option>Dokumen</option><option>Lainnya</option></select></label></div>
+    <label class="f">Deskripsi<textarea id="d" rows="3" maxlength="1500"></textarea></label>
+    <label class="f">Tag (pisahkan dengan koma)<input id="tg" placeholder="ilustrasi, musik"></label>
+   </div>
+   <div id="s3" class="hidden"><h2>Ringkasan</h2><div id="sum"></div></div>
+   <div class="bar"><button class="btn" id="back">Batal</button><span style="display:flex;gap:8px"><button class="btn" id="draft">Simpan draf</button><button class="btn pri" id="next">Lanjut</button></span></div>
+  </div>
+ </section>
+
+ <section id="v-account" class="hidden noexp">
+  <div class="card" id="login">
+   <h2>Masuk</h2><div class="prov" id="prov"><button class="btn on">Google</button><button class="btn">Yahoo</button><button class="btn">Microsoft</button><button class="btn">Email</button></div>
+   <div class="row"><label class="f">Email<input id="em" type="email"></label><label class="f">Nama kreator<input id="nm" maxlength="60"></label></div>
+   <button class="btn pri" id="go">Masuk</button> <span id="lerr" style="color:#d33"></span>
+  </div>
+  <div class="card hidden" id="me"><h2 id="mename"></h2><p class="mut" id="memail"></p><button class="btn" id="out">Keluar</button></div>
+  <div class="card">
+   <h2>Tema warna</h2><div class="sw" id="sw"></div>
+   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <label>Utama <input type="color" id="cp"></label><label>Aksen <input type="color" id="ca"></label>
+    <button class="btn" id="mode">Mode gelap</button><button class="btn" id="reset">Reset</button>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp" class="mut"></p>
+ <div id="dform"><label class="f">Judul<input id="et"></label><label class="f">Deskripsi<textarea id="ed" rows="3"></textarea></label></div>
+ <div class="bar"><button class="btn" id="dno">Batal</button><button class="btn pri" id="dyes">OK</button></div></dialog>
+
+<script type="application/json" id="collection">null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), root=document.documentElement;
+const embedded=JSON.parse($('collection').textContent), isExport=Array.isArray(embedded);
+let db,works=[],user=null,file=null,step=1,prov='Google',urls=[];
+const say=t=>$('status').textContent=t;
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!==undefined)n.textContent=x;if(c)n.className=c;return n};
+const id=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+const safe=v=>{try{const u=new URL(v);return/^https?:$/.test(u.protocol)?u.href:''}catch{return''}};
+
+/* ---------- Tema ---------- */
+const PRE=[['Volt Ink','#222f61','#ffde50'],['Hutan','#14532d','#a3e635'],['Senja','#7c2d12','#fb923c'],['Sakura','#9d174d','#f9a8d4'],['Laut','#0e4f6b','#6cc9dc'],['Mono','#1f2937','#e5e7eb']];
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const on=h=>lum(h)>.4?'#111':'#fff';
+let theme={p:'#222f61',a:'#ffde50',m:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
+try{Object.assign(theme,JSON.parse(localStorage.getItem('kk-theme')||'{}'))}catch{}
+function applyTheme(save){
+ root.style.setProperty('--p',theme.p);root.style.setProperty('--a',theme.a);
+ root.style.setProperty('--onp',on(theme.p));root.style.setProperty('--ona',on(theme.a));
+ root.dataset.mode=theme.m;
+ if($('cp')){$('cp').value=theme.p;$('ca').value=theme.a;$('mode').textContent=theme.m==='dark'?'Mode terang':'Mode gelap'}
+ if(save)try{localStorage.setItem('kk-theme',JSON.stringify(theme))}catch{}
+}
+function themeUI(){
+ PRE.forEach(([n,p,a])=>{const b=el('button');b.style.cssText=`--c1:${p};--c2:${a}`;b.append(el('i'),n);b.onclick=()=>{theme.p=p;theme.a=a;applyTheme(1)};$('sw').append(b)});
+ $('cp').oninput=e=>{theme.p=e.target.value;applyTheme(1)};$('ca').oninput=e=>{theme.a=e.target.value;applyTheme(1)};
+ $('mode').onclick=()=>{theme.m=theme.m==='dark'?'light':'dark';applyTheme(1)};
+ $('reset').onclick=()=>{theme={p:'#222f61',a:'#ffde50',m:'light'};applyTheme(1)};
+}
+
+/* ---------- Navigasi ---------- */
+const TITLES={home:'Beranda',works:'Karya',upload:'Unggah Karya',account:'Akun'};
+function view(v){
+ for(const k in TITLES)$('v-'+k).classList.toggle('hidden',k!==v);
+ document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('title').textContent=TITLES[v];scrollTo(0,0);
+}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.v));
+
+/* ---------- Database ---------- */
+const open=()=>new Promise((res,rej)=>{const r=indexedDB.open('KaryaKita-Offline-v1',2);
+ r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('works'))d.createObjectStore('works',{keyPath:'id'});if(!d.objectStoreNames.contains('session'))d.createObjectStore('session',{keyPath:'key'})};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(s,m,f)=>new Promise((res,rej)=>{const t=db.transaction(s,m),r=f(t.objectStore(s));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error)});
+
+/* ---------- Dialog ---------- */
+function ask({title,desc='',edit,ok='OK',work}){
+ return new Promise(res=>{
+  $('dt').textContent=title;$('dp').textContent=desc;$('dform').classList.toggle('hidden',!edit);
+  if(edit){$('et').value=work.title;$('ed').value=work.description||''}
+  $('dyes').textContent=ok;$('dlg').showModal();
+  $('dno').onclick=()=>{$('dlg').close();res(null)};
+  $('dyes').onclick=()=>{$('dlg').close();res(edit?{title:$('et').value.trim(),description:$('ed').value.trim()}:true)};
+ });
+}
+
+/* ---------- Render ---------- */
+const IC={play:'<path d="M6 4l14 8-14 8z"/>',dl:'<path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/>',ed:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',rm:'<path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13"/>'};
+function btn(label,ic,fn,cls){const b=el('button',undefined,'btn '+(cls||''));b.innerHTML=`<svg viewBox="0 0 24 24">${IC[ic]}</svg>`;b.append(label);b.onclick=fn;return b}
+function card(w){
+ const a=el('article',undefined,'work'),cv=el('div',undefined,'cover'),t=w.file?.type||'';
+ let src='';if(w.file){src=URL.createObjectURL(w.file);urls.push(src)}
+ let m;
+ if(src&&/^image\//.test(t)){m=el('img');m.alt=w.title}
+ else if(src&&/^(audio|video)\//.test(t)){m=el(t.startsWith('audio')?'audio':'video');m.controls=true;m.preload='metadata'}
+ if(m){m.src=src;cv.append(m)}else cv.textContent=t==='application/pdf'?'PDF':w.category;
+ const info=el('div',undefined,'info');
+ const h=el('h3',w.title);if(w.status==='draft')h.append(' ',el('span','Draf','tag draft'));
+ info.append(h,el('small',`${w.category} · ${w.author}`));
+ if(w.description)info.append(el('p',w.description,'mut'));
+ (w.tags||[]).forEach(x=>info.append(el('span',x,'tag')));
+ const ac=el('div',undefined,'acts');
+ ac.append(btn('Putar','play',()=>{if(m&&m.play)m.play();else if(src)window.open(src,'_blank');else if(safe(w.url))window.open(safe(w.url),'_blank','noopener')}));
+ if(src)ac.append(btn('Unduh','dl',()=>{const l=el('a');l.href=src;l.download=w.filename||'karya';document.body.append(l);l.click();l.remove()}));
+ if(!isExport){
+  ac.append(btn('Edit','ed',async()=>{const r=await ask({title:'Edit karya',edit:1,work:w,ok:'Simpan'});if(!r||!r.title)return;Object.assign(w,r);await tx('works','readwrite',s=>s.put(w));render();say('Perubahan tersimpan.')}));
+  ac.append(btn('Hapus','rm',async()=>{if(!await ask({title:'Hapus karya?',desc:`“${w.title}” akan dihapus dari browser ini.`,ok:'Hapus'}))return;await tx('works','readwrite',s=>s.delete(w.id));works=works.filter(x=>x!==w);render();say('Karya dihapus.')},'del'));
+ }
+ a.append(cv,info,ac);return a;
+}
+function fill(box,list,empty){box.replaceChildren();if(!list.length)box.append(el('p',empty,'mut'));list.forEach(w=>box.append(card(w)))}
+function render(){
+ urls.splice(0).forEach(URL.revokeObjectURL);
+ const all=[...works].sort((a,b)=>b.created-a.created),q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ fill($('recent'),all.slice(0,3),'Belum ada karya. Unggah karya pertamamu!');
+ fill($('gallery'),all.filter(w=>(!f||w.status===f)&&[w.title,w.author,w.category,(w.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)),q?'Karya tidak ditemukan.':'Galeri masih kosong.');
+}
+
+/* ---------- Wizard unggah ---------- */
+function setFile(f){if(!f)return;if(f.size>20*1048576){say('Batas ukuran file 20 MB.');return}file=f;$('dzt').textContent=f.name;if(!$('t').value)$('t').value=f.name.replace(/\.[^.]+$/,'');
+ $('cat').value=/^image/.test(f.type)?'Gambar':/^audio/.test(f.type)?'Audio':/^video/.test(f.type)?'Video':f.type==='application/pdf'?'Buku / PDF':'Dokumen'}
+function drop(z,after){['dragenter','dragover'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.add('over')}));
+ ['dragleave','drop'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.remove('over')}));
+ z.addEventListener('drop',ev=>{setFile(ev.dataTransfer.files[0]);after()})}
+function goStep(n){step=n;['s1','s2','s3'].forEach((s,i)=>$(s).classList.toggle('hidden',i+1!==n));
+ [...$('steps').children].forEach((c,i)=>c.classList.toggle('on',i+1===n));
+ $('next').textContent=n===3?'Terbitkan sekarang':'Lanjut';$('back').textContent=n===1?'Batal':'Kembali';$('draft').classList.toggle('hidden',n===1);
+ if(n===3){$('sum').replaceChildren(...[['Judul',$('t').value],['Kategori',$('cat').value],['File',file?.name||'—'],['Tautan',$('url').value||'—'],['Tag',$('tg').value||'—']].map(([k,v])=>{const p=el('p');p.append(el('b',k+': '),v);return p}))}}
+function resetWiz(){file=null;['t','d','tg','url'].forEach(i=>$(i).value='');$('file').value='';$('dzt').textContent='Seret & lepas PDF, audio, atau gambar';goStep(1)}
+async function submit(status){
+ if(!user){say('Masuk dulu di menu Akun.');view('account');return}
+ const url=safe($('url').value.trim());
+ const w={id:id(),created:Date.now(),title:$('t').value.trim(),author:user.name,provider:user.provider,url,category:$('cat').value,description:$('d').value.trim(),tags:$('tg').value.split(',').map(x=>x.trim()).filter(Boolean),file,filename:file?.name||'',status,shared:status==='published'};
+ try{await tx('works','readwrite',s=>s.put(w));works.push(w);resetWiz();render();view('works');say(status==='draft'?'Draf tersimpan.':'Karya diterbitkan.')}catch{say('Gagal menyimpan. Periksa ruang penyimpanan.')}
+}
+function wizard(){
+ $('file').onchange=e=>setFile(e.target.files[0]);drop($('dz'),()=>{});
+ const hd=$('homedz'),hf=el('input');hf.type='file';hf.hidden=true;hd.append(hf);hf.onchange=()=>{setFile(hf.files[0]);view('upload')};drop(hd,()=>view('upload'));
+ $('back').onclick=()=>step===1?(resetWiz(),view('home')):goStep(step-1);
+ $('next').onclick=()=>{
+  if(step===1){if(!file&&!safe($('url').value.trim()))return say('Pilih file atau isi tautan http/https.');say('');goStep(2)}
+  else if(step===2){if(!$('t').value.trim())return say('Judul wajib diisi.');say('');goStep(3)}
+  else submit('published')};
+ $('draft').onclick=()=>{if(!$('t').value.trim())return say('Judul wajib diisi.');submit('draft')};
+}
+
+/* ---------- Akun ---------- */
+function authUI(){
+ $('login').classList.toggle('hidden',!!user);$('me').classList.toggle('hidden',!user);
+ $('av').textContent=user?user.name[0].toUpperCase():'?';$('uname').textContent=user?user.name:'Tamu';
+ if(user){$('mename').textContent=user.name;$('memail').textContent=`${user.provider} · ${user.email}`}
+}
+function account(){
+ [...$('prov').children].forEach(b=>b.onclick=()=>{prov=b.textContent;[...$('prov').children].forEach(x=>x.classList.toggle('on',x===b))});
+ $('go').onclick=async()=>{
+  const email=$('em').value.trim().toLowerCase(),name=$('nm').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)||!name){$('lerr').textContent='Isi email valid dan nama.';return}
+  $('lerr').textContent='';user={name,email,provider:prov};
+  await tx('session','readwrite',s=>s.put({key:'activeUser',user}));authUI();say(`Masuk sebagai ${name}.`)};
+ $('out').onclick=async()=>{await tx('session','readwrite',s=>s.delete('activeUser'));user=null;authUI();say('Anda sudah keluar.')};
+}
+
+/* ---------- Ekspor ---------- */
+const dataURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+async function exportGallery(){
+ const items=works.filter(w=>w.status==='published');if(!items.length)return say('Belum ada karya terbit untuk diekspor.');
+ const packed=[];for(const w of items){const{file,...m}=w;packed.push({...m,data:file?await dataURL(file):''})}
+ const page=root.cloneNode(true);page.querySelector('body').classList.add('export');
+ ['#gallery','#recent'].forEach(s=>page.querySelector(s).replaceChildren());page.querySelector('#status').textContent='';
+ page.querySelector('#collection').textContent=JSON.stringify(packed).replace(/</g,'\\u003c');
+ const u=URL.createObjectURL(new Blob(['<!doctype html>\n',page.outerHTML],{type:'text/html'}));
+ const a=el('a');a.href=u;a.download='Galeri-KaryaKita.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);say('Galeri siap diunduh.');
+}
+
+/* ---------- Mulai ---------- */
+(async()=>{
+ applyTheme();themeUI();$('search').oninput=$('filter').onchange=render;
+ if(isExport){document.body.classList.add('export');for(const i of embedded){const{data,...w}=i;if(data)w.file=await(await fetch(data)).blob();works.push(w)}render();view('works');return}
+ try{db=await open();works=await tx('works','readonly',s=>s.getAll());user=await tx('session','readonly',s=>s.get('activeUser')).then(r=>r?.user||null)}catch{say('Penyimpanan browser tidak tersedia; karya tidak akan tersimpan.')}
+ wizard();account();authUI();render();$('export').onclick=exportGallery;
+})();
+</script>
+</body>
+</html>
